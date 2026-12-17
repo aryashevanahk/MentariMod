@@ -250,26 +250,6 @@
 (async () => {
   // ─── CONFIG ──────────────────────────────────────────────────────────────────
   const Config = {
-    GEMINI: {
-      MODEL: window.MentariMod.config.gemini.defaultModel,
-      ENDPOINT: window.MentariMod.config.urls.geminiModels,
-      TEMPERATURE: 0.2,
-      TOP_P: 0.85,
-      TOP_K: 20,
-      MAX_TOKENS: 2048,
-      SYSTEM_PROMPT: `Kamu adalah asisten akademik ahli untuk menjawab soal quiz mahasiswa Universitas Pamulang (UNPAM).
-
-Cara menjawab:
-1. Baca pertanyaan dengan teliti
-2. Analisis setiap pilihan jawaban satu per satu
-3. Gunakan penalaran logis dan pengetahuan akademik untuk menentukan jawaban yang paling benar
-4. Pada BARIS TERAKHIR, tulis HANYA: "Jawaban: [huruf]"
-
-Penting:
-- Jangan gunakan karakter markdown atau simbol khusus
-- Tulis penjelasan singkat mengapa pilihan tersebut benar
-- Format wajib baris terakhir: "Jawaban: a" atau "Jawaban: b" dst`,
-    },
     API: {
       BASE_URL: "https://mentari.unpam.ac.id/api",
       QUIZ_ENDPOINT: (quizId) =>
