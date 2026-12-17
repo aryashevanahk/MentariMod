@@ -29,19 +29,10 @@
   };
 
   const Utils = {
-    updateModelLimit(model, isLimited) {
-      try {
-        const statsKey = window.MentariMod.config.storageKeys.geminiModelStats;
-        const raw = localStorage.getItem(statsKey);
-        const stats = raw ? JSON.parse(raw) : {};
-        if (!stats[model]) stats[model] = {};
-        stats[model].limited = isLimited ? true : false;
-        localStorage.setItem(statsKey, JSON.stringify(stats));
-      } catch (e) {}
-    },
+    updateModelLimit(model, isLimited) { window.MentariMod.gemini.updateModelLimit(model, isLimited); },
     getApiKey() {
-      const stored = localStorage.getItem(Config.STORAGE_KEYS.API_KEY);
-      if (stored) return atob(stored);
+      const key = window.MentariMod.gemini.getApiKey();
+      if (key) return key;
       alert("API Key Gemini tidak ditemukan! Selesaikan di menu Setting.");
       throw new Error("API Key missing");
     },
@@ -61,23 +52,13 @@
       const elements = [...(root?.querySelectorAll('strong, b, [style*="font-weight:bold"], [class*="name"], [class*="user"], [class*="author"], .MuiTypography-root') || [])];
       return elements.some(el => /\b(?:,|\.)\b/i.test(el.textContent.trim()));
     },
-    updateQuota(headers) {
-      try {
-        const quota = {
-          rpm: { remaining: parseInt(headers.get('x-ratelimit-remaining-requests')), limit: parseInt(headers.get('x-ratelimit-limit-requests')) },
-          tpm: { remaining: parseInt(headers.get('x-ratelimit-remaining-tokens')), limit: parseInt(headers.get('x-ratelimit-limit-tokens')) },
-          updated: Date.now()
-        };
-        if (!isNaN(quota.rpm.limit)) localStorage.setItem("gemini_quota", JSON.stringify(quota));
-      } catch (e) {}
-    }
+    updateQuota(headers) { window.MentariMod.gemini.updateQuota(headers); }
   };
 
   const ApiService = {
     async callGemini(prompt) {
       const key = Utils.getApiKey();
-      let modelRaw = localStorage.getItem(window.MentariMod.config.storageKeys.geminiModel) || Config.GEMINI.MODEL;
-      let model = modelRaw.replace(/"/g, '');
+      const model = window.MentariMod.gemini.getModel();
 
       const res = await fetch(`${Config.GEMINI.ENDPOINT}/${model}:generateContent?key=${key}`, {
         method: "POST",

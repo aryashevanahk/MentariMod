@@ -772,27 +772,7 @@
       document.body.appendChild(t);
       setTimeout(() => t.remove(), 3000);
     },
-    updateQuota(headers) {
-      try {
-        const quota = {
-          rpm: {
-            remaining: parseInt(headers.get("x-ratelimit-remaining-requests")),
-            limit: parseInt(headers.get("x-ratelimit-limit-requests")),
-          },
-          tpm: {
-            remaining: parseInt(headers.get("x-ratelimit-remaining-tokens")),
-            limit: parseInt(headers.get("x-ratelimit-limit-tokens")),
-          },
-          updated: Date.now(),
-        };
-        if (!isNaN(quota.rpm.limit)) {
-          this.save(Config.STORAGE_KEYS.GEMINI_QUOTA, quota);
-          window.dispatchEvent(
-            new CustomEvent("gemini-quota-updated", { detail: quota }),
-          );
-        }
-      } catch (e) {}
-    },
+    updateQuota(headers) { window.MentariMod.gemini.updateQuota(headers, { dispatchEvent: true }); },
     formatNumber(num) {
       if (num >= 1000000) return (num / 1000000).toFixed(1) + "M";
       if (num >= 1000) return (num / 1000).toFixed(1) + "K";
@@ -869,13 +849,9 @@
       return this.fetch(`${Config.API.BASE_URL}/user-course/${code}`);
     },
     getGeminiApiKey() {
-      const rawKey = localStorage.getItem(window.MentariMod.config.storageKeys.geminiApiKey);
-      if (!rawKey) throw new Error("API Key Gemini belum diset");
-      try {
-        return atob(rawKey);
-      } catch (error) {
-        return rawKey;
-      }
+      const key = window.MentariMod.gemini.getApiKey();
+      if (!key) throw new Error("API Key Gemini belum diset");
+      return key;
     },
     async startQuiz(quizId, reset = true) {
       return this.fetch(`${Config.API.BASE_URL}/quiz/start/${quizId}`, {
@@ -913,9 +889,7 @@
       });
     },
     async askGeminiQuiz(apiKey, questions) {
-      const model = (
-        localStorage.getItem(window.MentariMod.config.storageKeys.geminiModel) || window.MentariMod.config.gemini.defaultModel
-      ).replace(/"/g, "");
+      const model = window.MentariMod.gemini.getModel();
       const questionText = questions
         .map((question, index) => {
           const isEssay = question.jenis_soal?.toUpperCase() === "ESSAY";
@@ -1024,15 +998,7 @@ ${questionText}`;
       }
     },
     async fetchGeminiModels(apiKey) {
-      try {
-        const r = await fetch(
-          `${window.MentariMod.config.urls.geminiModels}?key=${apiKey}`,
-        );
-        if (!r.ok) return null;
-        return r.json();
-      } catch (e) {
-        return null;
-      }
+      return window.MentariMod.gemini.listModels(apiKey);
     },
   };
 

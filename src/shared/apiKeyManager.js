@@ -31,10 +31,9 @@ function initializeApiKeyManager() {
 
 async function verifyApiKeyOnServer(apiKey) {
   try {
-    const res = await fetch(`${window.MentariMod.config.urls.geminiModels}?key=${apiKey}`);
-    if (res.ok) return { valid: true };
-    const err = await res.json();
-    return { valid: false, message: err.error?.message || "API key tidak valid atau expired." };
+    const data = await window.MentariMod.gemini.listModels(apiKey);
+    if (data) return { valid: true };
+    return { valid: false, message: "API key tidak valid atau expired." };
   } catch (e) {
     return { valid: false, message: "Gagal menghubungi server Google. Periksa koneksi internet." };
   }

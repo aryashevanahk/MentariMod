@@ -293,20 +293,11 @@ Penting:
   const Utils = {
     delay: (ms) => new Promise((resolve) => setTimeout(resolve, ms)),
 
-    updateModelLimit(model, isLimited) {
-      try {
-        const statsKey = window.MentariMod.config.storageKeys.geminiModelStats;
-        const raw = localStorage.getItem(statsKey);
-        const stats = raw ? JSON.parse(raw) : {};
-        if (!stats[model]) stats[model] = {};
-        stats[model].limited = isLimited ? true : false;
-        localStorage.setItem(statsKey, JSON.stringify(stats));
-      } catch (e) {}
-    },
+    updateModelLimit(model, isLimited) { window.MentariMod.gemini.updateModelLimit(model, isLimited); },
 
     getGeminiApiKey() {
-      const stored = localStorage.getItem(window.MentariMod.config.storageKeys.geminiApiKey);
-      if (stored) return atob(stored);
+      const key = window.MentariMod.gemini.getApiKey();
+      if (key) return key;
 
       const errorEl = document.createElement("div");
       errorEl.style =
@@ -393,23 +384,7 @@ Penting:
       }, 5000);
     },
 
-    updateQuota(headers) {
-      try {
-        const quota = {
-          rpm: {
-            remaining: parseInt(headers.get("x-ratelimit-remaining-requests")),
-            limit: parseInt(headers.get("x-ratelimit-limit-requests")),
-          },
-          tpm: {
-            remaining: parseInt(headers.get("x-ratelimit-remaining-tokens")),
-            limit: parseInt(headers.get("x-ratelimit-limit-tokens")),
-          },
-          updated: Date.now(),
-        };
-        if (!isNaN(quota.rpm.limit))
-          localStorage.setItem("gemini_quota", JSON.stringify(quota));
-      } catch (e) {}
-    },
+    updateQuota(headers) { window.MentariMod.gemini.updateQuota(headers); },
 
     parseMinutesToMs(val) {
       if (!val) return 0;
@@ -449,9 +424,7 @@ Penting:
     async askGeminiBatch(apiKey, questions) {
       const CHUNK_SIZE = 5;
       const results = [];
-      const modelRaw =
-        localStorage.getItem(window.MentariMod.config.storageKeys.geminiModel) || Config.GEMINI.MODEL;
-      const model = modelRaw.replace(/"/g, "");
+      const model = window.MentariMod.gemini.getModel();
 
       for (let i = 0; i < questions.length; i += CHUNK_SIZE) {
         const chunk = questions.slice(i, i + CHUNK_SIZE);
