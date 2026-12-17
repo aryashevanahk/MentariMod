@@ -6,3 +6,9 @@
 Thumbs.db
 *.log
 *.zip
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+credentials.json
