@@ -205,7 +205,7 @@ function createQuickSurveyPopup() {
       </div>
       
       <div class="survey-footer">
-        Mod by Lukman754 • v${SurveyConfig.APP_VERSION}
+        Mod by LoazGM • v${SurveyConfig.APP_VERSION}
       </div>
     </div>
   `;

@@ -148,7 +148,7 @@
 
           <!-- Footer -->
           <div class="settings-footer" style="display:flex; justify-content:space-between; align-items:center; opacity:0.5; font-size:10px;">
-            <span>v${appVersion} &bull; by <a href="https://github.com/Lukman754" style="color:#f0872d; text-decoration:none;" target="_blank">Lukman754</a></span>
+            <span>v${appVersion} &bull; by <a href="https://github.com/aryashevanahk" style="color:#f0872d; text-decoration:none;" target="_blank">LoazGM</a></span>
             <button id="set-update-btn" style="background:none; border:none; color:inherit; font-size:inherit; cursor:pointer; text-decoration:underline; padding:0;">Cek Update</button>
           </div>
         `;

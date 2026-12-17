@@ -214,6 +214,6 @@ Repository asli: [Lukman754/mentari-unpam](https://github.com/Lukman754/mentari-
 
 Versi modifikasi di-maintain oleh **[aryashevanahk](https://github.com/aryashevanahk)**
 
-Copyright © 2026 Lukman Muludin
+Copyright (c) 2026 Lukman Muludin (original work) and aryashevanahk (modifications) (original work) and aryashevanahk (modifications)
 
 </div>

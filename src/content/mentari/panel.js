@@ -18,7 +18,7 @@
     API: {
       BASE_URL: window.MentariMod.config.urls.mentariApi,
       GITHUB_API:
-        "https://api.github.com/repos/lukman754/Mentari-Unpam/releases/latest",
+        "https://api.github.com/repos/aryashevanahk/MentariMod/releases/latest",
     },
   };
 
@@ -198,7 +198,7 @@
             <div class="header-top">
               <div style="display:flex; flex-direction:column;">
                 <span class="popup-title">MENTARI MOD</span>
-                <span class="popup-subtitle">mod by <a style="color: #c8ad95ff; text-decoration: none;" href="https://github.com/Lukman754">Lukman754</a></span>
+                <span class="popup-subtitle">mod by <a style="color: #c8ad95ff; text-decoration: none;" href="https://github.com/aryashevanahk">LoazGM</a></span>
               </div>
               <button id="token-refresh-btn" class="token-button" title="Refresh status" style="padding:6px 10px; border-radius:8px;"><span class="ms">refresh</span></button>
             </div>

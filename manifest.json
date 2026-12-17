@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
-  "name": "Mentari Mod v2.0 Sunset",
-  "version": "2.0",
+  "name": "Mentari Mod v1.0.0",
+  "version": "1.0.0",
   "description": "Ekstensi untuk meningkatkan pengalaman belajar di MENTARI UNPAM dengan fitur pelacakan forum, asisten AI, bantuan quiz, dan manajemen presensi.",
   "permissions": ["scripting", "activeTab"],
   "host_permissions": [
@@ -88,7 +88,7 @@
         "src/pages/calendar/calendar.html",
         "src/pages/calendar/calendar.js"
       ],
-      "matches": ["<all_urls>"]
+      "matches": ["https://mentari.unpam.ac.id/*", "https://my.unpam.ac.id/*"]
     }
   ],
   "icons": {
