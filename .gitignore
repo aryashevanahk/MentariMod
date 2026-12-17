@@ -1,0 +1,8 @@
+# --- IDE & SYSTEM ---
+.gemini/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
+*.zip

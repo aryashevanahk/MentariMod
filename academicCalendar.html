@@ -1,0 +1,582 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kalender Akademik — Mentari Mod</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20,400,0,0"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap"
+    />
+    <style>
+      /* =========================================================
+         MENTARI MOD — ACADEMIC CALENDAR
+         Design system disamakan dengan token.js / presensi.js /
+         QuickSurvey.js: warna, radius, font, scrollbar, theme.
+         ========================================================= */
+
+      :root {
+        /* Dark (default) */
+        --cal-bg: #121212;
+        --cal-surface: rgba(255, 255, 255, 0.03);
+        --cal-surface-2: rgba(255, 255, 255, 0.05);
+        --cal-border: rgba(255, 255, 255, 0.08);
+        --cal-border-strong: rgba(255, 255, 255, 0.14);
+        --cal-text: #eeeeee;
+        --cal-text-muted: rgba(148, 163, 184, 0.85);
+        --cal-text-dim: rgba(148, 163, 184, 0.6);
+        --cal-accent: #f0872d;
+        --cal-accent-soft: rgba(240, 135, 45, 0.12);
+        --cal-accent-border: rgba(240, 135, 45, 0.28);
+        --cal-blue: #3d99e3;
+        --cal-blue-soft: rgba(61, 153, 227, 0.12);
+        --cal-blue-border: rgba(61, 153, 227, 0.28);
+        --cal-green: #79bb7c;
+        --cal-red: #f44336;
+        --cal-scroll: rgba(249, 224, 144, 0.3);
+        --cal-radius-lg: 12px;
+        --cal-radius-md: 10px;
+        --cal-radius-sm: 8px;
+        --cal-radius-xs: 6px;
+        --cal-font: "Roboto", "Helvetica", "Arial", sans-serif;
+        --cal-font-mono: "Courier New", monospace;
+      }
+
+      /* Light theme — kelas .light-theme dipasang di <html> */
+      html.light-theme {
+        --cal-bg: #ffffff;
+        --cal-surface: #f8fafc;
+        --cal-surface-2: #f1f5f9;
+        --cal-border: #e2e8f0;
+        --cal-border-strong: #cbd5e1;
+        --cal-text: #17202a;
+        --cal-text-muted: #475569;
+        --cal-text-dim: #64748b;
+        --cal-accent-soft: #ffedd5;
+        --cal-accent-border: #fdba74;
+        --cal-blue-soft: #e0f2fe;
+        --cal-blue-border: #7dd3fc;
+        --cal-scroll: #94a3b8;
+      }
+
+      * {
+        box-sizing: border-box;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        font-family: var(--cal-font);
+        background: var(--cal-bg);
+        color: var(--cal-text);
+        font-size: 12px;
+        line-height: 1.5;
+      }
+
+      /* Material Symbols helper */
+      .ms {
+        font-family: "Material Symbols Rounded";
+        font-size: 16px;
+        font-style: normal;
+        font-weight: normal;
+        line-height: 1;
+        display: inline-flex;
+        align-items: center;
+        vertical-align: middle;
+        letter-spacing: normal;
+        text-transform: none;
+        white-space: nowrap;
+        user-select: none;
+      }
+
+      /* ================= Layout ================= */
+      #app {
+        display: flex;
+        flex-direction: column;
+        height: 100vh;
+      }
+
+      /* ================= Header ================= */
+      .cal-header {
+        flex-shrink: 0;
+        padding: 10px 14px;
+        background: var(--cal-surface);
+        border-bottom: 1px solid var(--cal-border);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+      .cal-header-left {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-width: 0;
+        flex: 1;
+      }
+      .cal-header-icon {
+        width: 32px;
+        height: 32px;
+        flex-shrink: 0;
+        border-radius: var(--cal-radius-sm);
+        background: var(--cal-accent-soft);
+        color: var(--cal-accent);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid var(--cal-accent-border);
+      }
+      .cal-header-icon .ms {
+        font-size: 18px;
+      }
+      .cal-header-text {
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 1px;
+      }
+      .cal-title {
+        font-size: 12px;
+        font-weight: 900;
+        color: var(--cal-accent);
+        letter-spacing: 0.6px;
+        text-transform: uppercase;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .cal-subtitle {
+        font-size: 10px;
+        color: var(--cal-text-dim);
+        font-weight: 500;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .cal-header-actions {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        flex-shrink: 0;
+      }
+
+      /* Select tahun */
+      .cal-select {
+        appearance: none;
+        -webkit-appearance: none;
+        background: var(--cal-surface-2);
+        color: var(--cal-text);
+        border: 1px solid var(--cal-border-strong);
+        border-radius: var(--cal-radius-xs);
+        padding: 5px 22px 5px 8px;
+        font-size: 10px;
+        font-weight: 700;
+        font-family: inherit;
+        cursor: pointer;
+        outline: none;
+        background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>");
+        background-repeat: no-repeat;
+        background-position: right 6px center;
+        background-size: 10px;
+        transition: border-color 0.15s, background 0.15s;
+      }
+      html.light-theme .cal-select {
+        background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>");
+      }
+      .cal-select:hover {
+        border-color: var(--cal-accent-border);
+      }
+      .cal-select:focus {
+        border-color: var(--cal-accent);
+      }
+      .cal-select option {
+        background: var(--cal-bg);
+        color: var(--cal-text);
+      }
+
+      /* Tombol icon */
+      .cal-btn {
+        width: 28px;
+        height: 28px;
+        padding: 0;
+        border-radius: var(--cal-radius-xs);
+        background: var(--cal-surface-2);
+        color: var(--cal-text);
+        border: 1px solid var(--cal-border-strong);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.15s;
+        font-family: inherit;
+      }
+      .cal-btn:hover {
+        background: var(--cal-accent-soft);
+        border-color: var(--cal-accent-border);
+        color: var(--cal-accent);
+      }
+      .cal-btn:active {
+        transform: scale(0.94);
+      }
+      .cal-btn .ms {
+        font-size: 15px;
+      }
+      .cal-btn.is-spinning .ms {
+        animation: cal-spin 0.9s linear infinite;
+      }
+      @keyframes cal-spin {
+        from {
+          transform: rotate(0deg);
+        }
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      /* ================= Content ================= */
+      .cal-content {
+        flex: 1;
+        overflow-y: auto;
+        overflow-x: hidden;
+        padding: 12px;
+      }
+      .cal-content::-webkit-scrollbar {
+        width: 4px;
+      }
+      .cal-content::-webkit-scrollbar-thumb {
+        background: var(--cal-scroll);
+        border-radius: 10px;
+      }
+      .cal-content::-webkit-scrollbar-track {
+        background: transparent;
+      }
+
+      /* ================= State (loading/error/empty) ================= */
+      .cal-state {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 40px 20px;
+        text-align: center;
+        color: var(--cal-text-dim);
+        font-size: 11px;
+        min-height: 200px;
+      }
+      .cal-state .ms {
+        font-size: 36px;
+        margin-bottom: 10px;
+        opacity: 0.5;
+      }
+      .cal-state.error {
+        color: var(--cal-red);
+      }
+      .cal-state.error .ms {
+        opacity: 0.7;
+      }
+
+      /* ================= Section (accordion) ================= */
+      .cal-section {
+        margin-bottom: 8px;
+        border: 1px solid var(--cal-border);
+        border-radius: var(--cal-radius-sm);
+        overflow: hidden;
+        background: var(--cal-surface);
+        transition: border-color 0.2s ease;
+      }
+      .cal-section:hover {
+        border-color: var(--cal-border-strong);
+      }
+      .cal-section.is-open {
+        border-color: var(--cal-blue);
+      }
+
+      .cal-section-header {
+        padding: 8px 12px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        background: var(--cal-surface);
+        transition: background 0.2s ease;
+        user-select: none;
+      }
+      .cal-section-header:hover {
+        background: var(--cal-surface-2);
+      }
+
+      .cal-section-left {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        min-width: 0;
+        flex: 1;
+      }
+      .cal-section-icon {
+        width: 24px;
+        height: 24px;
+        flex-shrink: 0;
+        border-radius: var(--cal-radius-xs);
+        background: var(--cal-blue-soft);
+        color: var(--cal-blue);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .cal-section-icon .ms {
+        font-size: 14px;
+      }
+      .cal-section-title {
+        font-size: 11px;
+        font-weight: 700;
+        color: var(--cal-text);
+        line-height: 1.35;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+      }
+      .cal-section-toggle {
+        width: 20px;
+        height: 20px;
+        flex-shrink: 0;
+        border-radius: 50%;
+        background: var(--cal-surface-2);
+        color: var(--cal-text-dim);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: transform 0.25s ease, background 0.2s, color 0.2s;
+      }
+      .cal-section-toggle .ms {
+        font-size: 14px;
+      }
+      .cal-section.is-open .cal-section-toggle {
+        transform: rotate(180deg);
+        background: var(--cal-blue-soft);
+        color: var(--cal-blue);
+      }
+
+      .cal-section-body {
+        display: none;
+        padding: 8px;
+        background: var(--cal-bg);
+        border-top: 1px solid var(--cal-border);
+      }
+      .cal-section.is-open .cal-section-body {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      /* ================= Sub-block (REGULER A, B, dst) ================= */
+      .cal-sub {
+        padding: 10px 12px;
+        border-radius: var(--cal-radius-sm);
+        background: var(--cal-surface);
+        border: 1px solid var(--cal-border);
+      }
+      .cal-sub + .cal-sub {
+        margin-top: 6px;
+      }
+      .cal-sub-title {
+        font-size: 11px;
+        font-weight: 700;
+        color: var(--cal-text);
+        margin-bottom: 8px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .cal-sub-title::before {
+        content: "";
+        width: 3px;
+        height: 12px;
+        border-radius: 2px;
+        background: var(--cal-blue);
+        flex-shrink: 0;
+      }
+
+      /* ================= Konten HTML (gambar) ================= */
+      .cal-konten {
+        font-size: 11px;
+        line-height: 1.55;
+        color: var(--cal-text-muted);
+        word-break: break-word;
+      }
+      .cal-konten :is(p, ul, ol) {
+        margin: 6px 0;
+      }
+      .cal-konten ul,
+      .cal-konten ol {
+        padding-left: 18px;
+      }
+      .cal-konten a {
+        color: var(--cal-blue);
+        text-decoration: none;
+      }
+      .cal-konten a:hover {
+        text-decoration: underline;
+      }
+      .cal-konten figure {
+        margin: 0;
+      }
+      .cal-konten img,
+      .cal-konten figure img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+        border-radius: var(--cal-radius-sm);
+        border: 1px solid var(--cal-border);
+        margin: 6px 0;
+        cursor: zoom-in;
+        background: var(--cal-surface);
+        min-height: 60px;
+        transition: transform 0.15s, border-color 0.15s;
+      }
+      .cal-konten img:hover {
+        transform: scale(1.005);
+        border-color: var(--cal-accent-border);
+      }
+
+      /* ================= Image placeholder ================= */
+      .cal-img-loading,
+      .cal-img-error {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        margin: 6px 0;
+        padding: 12px;
+        border-radius: var(--cal-radius-sm);
+        font-size: 10px;
+        text-align: center;
+      }
+      .cal-img-loading {
+        background: var(--cal-surface);
+        border: 1px solid var(--cal-border);
+        color: var(--cal-text-dim);
+        min-height: 80px;
+      }
+      .cal-img-loading .ms {
+        font-size: 14px;
+        animation: cal-spin 0.9s linear infinite;
+      }
+      .cal-img-error {
+        background: rgba(244, 67, 54, 0.06);
+        border: 1px solid rgba(244, 67, 54, 0.2);
+        color: var(--cal-red);
+        min-height: 60px;
+      }
+      .cal-img-error .ms {
+        font-size: 14px;
+      }
+
+      /* ================= Lightbox ================= */
+      .cal-lightbox {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.92);
+        z-index: 9999;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        cursor: zoom-out;
+        animation: cal-fade 0.2s ease;
+      }
+      .cal-lightbox.is-open {
+        display: flex;
+      }
+      .cal-lightbox img {
+        max-width: 100%;
+        max-height: 100%;
+        border-radius: var(--cal-radius-md);
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+      }
+      .cal-lightbox-close {
+        position: absolute;
+        top: 14px;
+        right: 14px;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.12);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: background 0.15s;
+      }
+      .cal-lightbox-close:hover {
+        background: rgba(255, 255, 255, 0.22);
+      }
+      .cal-lightbox-close .ms {
+        font-size: 20px;
+      }
+      @keyframes cal-fade {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app">
+      <div class="cal-header">
+        <div class="cal-header-left">
+          <div class="cal-header-icon">
+            <span class="ms">calendar_month</span>
+          </div>
+          <div class="cal-header-text">
+            <div class="cal-title">Kalender Akademik</div>
+            <div class="cal-subtitle" id="cal-subtitle">Memuat...</div>
+          </div>
+        </div>
+        <div class="cal-header-actions">
+          <select class="cal-select" id="cal-tahun" title="Pilih tahun akademik">
+            <option value="20261">2026/2027 — Ganjil</option>
+            <option value="20252">2025/2026 — Genap</option>
+            <option value="20251">2025/2026 — Ganjil</option>
+            <option value="20242">2024/2025 — Genap</option>
+            <option value="20241">2024/2025 — Ganjil</option>
+          </select>
+          <button class="cal-btn" id="cal-refresh" title="Muat ulang">
+            <span class="ms">refresh</span>
+          </button>
+        </div>
+      </div>
+      <div class="cal-content" id="cal-content">
+        <div class="cal-state">
+          <span class="ms">hourglass_top</span>
+          Memuat kalender...
+        </div>
+      </div>
+    </div>
+
+    <div class="cal-lightbox" id="cal-lightbox">
+      <div class="cal-lightbox-close" id="cal-lightbox-close">
+        <span class="ms">close</span>
+      </div>
+      <img id="cal-lightbox-img" alt="Preview" />
+    </div>
+
+    <script src="academicCalendar.js"></script>
+  </body>
+</html>
