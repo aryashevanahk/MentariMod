@@ -50,6 +50,7 @@
         "src/shared/utils.js",
         "src/shared/gemini.js",
         "src/content/mentari/quiz/engine.js",
+        "src/content/mentari/quiz/uiRenderer.js",
         "src/content/mentari/quizHelper.js"
       ]
     },
