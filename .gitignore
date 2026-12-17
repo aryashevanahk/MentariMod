@@ -12,3 +12,4 @@ Thumbs.db
 *.key
 *.pem
 credentials.json
+*.ps1

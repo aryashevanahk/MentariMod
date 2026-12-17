@@ -462,30 +462,16 @@ Berikan penjelasan ringkas per soal sebelum rekap.`;
 
         while (retries >= 0 && !chunkSuccess) {
           try {
-            const res = await fetch(
-              `${Config.GEMINI.ENDPOINT}/${model}:generateContent?key=${apiKey}`,
-              {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({
-                  contents: [{ parts: [{ text: prompt }] }],
-                  generationConfig: {
-                    temperature: 0.1, // Sangat rendah untuk akurasi maksimal/deterministik
-                    topP: 0.1,
-                    maxOutputTokens: 2048,
-                  },
-                }),
+            const text = await window.MentariMod.gemini.generateText({
+              apiKey,
+              model,
+              prompt,
+              generationConfig: {
+                temperature: 0.1,
+                topP: 0.1,
+                maxOutputTokens: 2048,
               },
-            );
-
-            if (!res.ok) {
-              if (res.status === 429) Utils.updateModelLimit(model, true);
-              throw new Error(`API Error ${res.status}`);
-            }
-            Utils.updateQuota(res.headers);
-            Utils.updateModelLimit(model, false);
-            const data = await res.json();
-            const text = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+            });
 
             // Ekstrak jawaban dari chunk ini
             chunk.forEach((_, j) => {

@@ -59,6 +59,35 @@
         }
       } catch (error) {}
     },
+    async generateText({
+      apiKey,
+      prompt,
+      generationConfig,
+      model = this.getModel(),
+      dispatchQuotaEvent = false,
+    }) {
+      const res = await fetch(
+        `${config.urls.geminiModels}/${model}:generateContent?key=${apiKey}`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: prompt }] }],
+            generationConfig,
+          }),
+        },
+      );
+      if (!res.ok) {
+        if (res.status === 429) this.updateModelLimit(model, true);
+        const error = new Error(`Gemini API ${res.status}`);
+        error.status = res.status;
+        throw error;
+      }
+      this.updateQuota(res.headers, { dispatchEvent: dispatchQuotaEvent });
+      this.updateModelLimit(model, false);
+      const data = await res.json();
+      return data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+    },
 
     async listModels(apiKey) {
       try {

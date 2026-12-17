@@ -5,13 +5,6 @@
 
 (function () {
   const Config = {
-    GEMINI: {
-      MODEL: window.MentariMod.config.gemini.defaultModel,
-      ENDPOINT: window.MentariMod.config.urls.geminiModels,
-    },
-    STORAGE_KEYS: {
-      API_KEY: window.MentariMod.config.storageKeys.geminiApiKey,
-    },
     PROMPTS: {
       DEFAULT: (content) => `Bacalah diskusi berikut, lalu tuliskan jawaban atau rangkuman yang natural, JANGAN GUNAKAN HURUF TEBAL JANGAN GUNAKAN HURUF TEBAL JANGAN BOLD JANGAN PAKE TANDA BINTANG PLAIN TEXT YG BERSIH. dan mudah dipahami seperti jawaban manusia. jangan gunakan tanda seperti (*/#) atau yg lainnya, hanya plain text yg bersih jangan gunakan bold huruf tebal, italic, underline. dan langsung jawab tanpa mengucapkan (berikut jawabannya) atau sejenisnya. Gunakan bahasa yang natural seperti manusia. Berikan penjelasan yang lengkap dan memadai sesuai konteks diskusi, jangan dibatasi jika membutuhkan penjelasan panjang. Jangan ucapkan "Tentu, ini rangkumannya:" atau semacamnya, langsung jawab saja. Jika terdapat soal atau pertanyaan yang berhubungan dengan bahasa pemrograman atau coding, berikan contoh singkat code nya. jika pertanyaannya bernomor maka buat jawaban bernomor juga, hanya pertanyaan saja\n${content}\n\nJawaban yang natural dan mengalir:`,
       REVISE: (mode, prevAnswer) => {
@@ -59,27 +52,29 @@
     async callGemini(prompt) {
       const key = Utils.getApiKey();
       const model = window.MentariMod.gemini.getModel();
-
-      const res = await fetch(`${Config.GEMINI.ENDPOINT}/${model}:generateContent?key=${key}`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          contents: [{ parts: [{ text: prompt }] }],
-          generationConfig: { temperature: 0.7, maxOutputTokens: 2048, topP: 0.95, topK: 40 }
-        })
-      });
-
-      if (!res.ok) {
-        if (res.status === 429) {
-          Utils.updateModelLimit(model, true);
-          throw new Error("Rate Limit Tercapai! Kuota API model ini sudah habis. Silakan ganti Model atau API Key lain di menu Pengaturan (Mentari Mod).");
+      try {
+        const text = await window.MentariMod.gemini.generateText({
+          apiKey: key,
+          model,
+          prompt,
+          generationConfig: {
+            temperature: 0.7,
+            maxOutputTokens: 2048,
+            topP: 0.95,
+            topK: 40,
+          },
+        });
+        return text || "Tidak ada jawaban.";
+      } catch (error) {
+        if (error.status === 429) {
+          throw new Error(
+            "Rate Limit Tercapai! Kuota API model ini sudah habis. Silakan ganti Model atau API Key lain di menu Pengaturan (Mentari Mod).",
+          );
         }
-        throw new Error("Gagal mendapatkan jawaban dari Gemini (Cek Koneksi atau API Key)");
+        throw new Error(
+          "Gagal mendapatkan jawaban dari Gemini (Cek Koneksi atau API Key)",
+        );
       }
-      Utils.updateQuota(res.headers);
-      Utils.updateModelLimit(model, false);
-      const data = await res.json();
-      return data?.candidates?.[0]?.content?.parts?.[0]?.text || "Tidak ada jawaban.";
     }
   };
 

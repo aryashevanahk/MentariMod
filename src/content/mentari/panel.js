@@ -915,24 +915,17 @@ Untuk PILIHAN GANDA, isi answer_index sesuai urutan pilihan dan jangan isi answe
 Untuk ESSAY, isi answer_text dengan jawaban teks lengkap dan jangan isi answer_index.
 
 ${questionText}`;
-      const response = await fetch(
-        `${window.MentariMod.config.urls.geminiModels}/${model}:generateContent?key=${apiKey}`,
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            contents: [{ parts: [{ text: prompt }] }],
-            generationConfig: {
-              temperature: 0.1,
-              maxOutputTokens: 4096,
-              responseMimeType: "application/json",
-            },
-          }),
+      const text = await window.MentariMod.gemini.generateText({
+        apiKey,
+        model,
+        prompt,
+        dispatchQuotaEvent: true,
+        generationConfig: {
+          temperature: 0.1,
+          maxOutputTokens: 4096,
+          responseMimeType: "application/json",
         },
-      );
-      if (!response.ok) throw new Error(`Gemini API ${response.status}`);
-      const result = await response.json();
-      const text = result.candidates?.[0]?.content?.parts?.[0]?.text || "";
+      });
       const cleaned = text
         .replace(/^```(?:json)?\s*/i, "")
         .replace(/\s*```$/i, "")
