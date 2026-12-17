@@ -14,7 +14,7 @@
 
 ---
 
-## 😿Capek Mengecek Forum Satu per Satu?
+## 😿 Capek Mengecek Forum Satu per Satu?
 
 Setiap mata kuliah punya pertemuan, forum, materi, tugas, quiz, dan kuesioner sendiri. Kalau dicek manual, gampang sekali ada forum yang terlewat atau aktivitas yang baru ketahuan saat sudah mepet.
 
