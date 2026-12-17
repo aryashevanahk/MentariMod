@@ -17,53 +17,51 @@
       "matches": ["https://mentari.unpam.ac.id/*"],
       "exclude_matches": ["https://mentari.unpam.ac.id/login"],
       "js": [
-        "src/content/apiKeyManager.js",
-        "src/content/token.js",
-        "src/content/content.js"
+        "src/shared/apiKeyManager.js",
+        "src/content/mentari/panel.js",
+        "src/content/mentari/header.js"
       ]
     },
     {
       "matches": ["https://my.unpam.ac.id/*"],
       "exclude_matches": ["https://my.unpam.ac.id/login"],
-      "js": ["src/content/presensi.js", "src/content/QuickSurvey.js"]
+      "js": [
+        "src/content/my-unpam/attendance.js",
+        "src/content/my-unpam/quickSurvey.js"
+      ]
     },
     {
       "matches": ["https://mentari.unpam.ac.id/login"],
-      "js": ["src/content/home.js"]
+      "js": ["src/content/mentari/loginRedesign.js"]
     },
     {
       "matches": ["https://mentari.unpam.ac.id/u-courses/*/exam/*"],
-      "js": ["src/content/quiz.js"]
+      "js": ["src/content/mentari/quizHelper.js"]
     },
     {
       "matches": ["https://mentari.unpam.ac.id/u-courses/*/kuesioner/*"],
-      "js": ["src/content/kuisioner.js"]
+      "js": ["src/content/mentari/questionnaire.js"]
     },
     {
       "matches": ["https://mentari.unpam.ac.id/u-courses/*/forum/*/topics/*"],
-      "js": ["src/content/discus.js"]
-    },
-    {
-      "matches": ["https://my.unpam.ac.id/*"],
-      "exclude_matches": ["https://mentari.unpam.ac.id/login"],
-      "js": ["src/content/presensi.js", "src/content/QuickSurvey.js"]
+      "js": ["src/content/mentari/forumAssistant.js"]
     },
     {
       "matches": [
         "https://my.unpam.ac.id/login",
         "https://mentari.unpam.ac.id/login"
       ],
-      "js": ["src/content/pw.js"]
+      "js": ["src/content/shared/loginBackground.js"]
     }
   ],
   "web_accessible_resources": [
     {
       "resources": [
-        "src/content/token.js",
-        "src/content/apiKeyManager.js",
+        "src/content/mentari/panel.js",
+        "src/shared/apiKeyManager.js",
         "src/assets/background.png",
-        "academicCalendar.html",
-        "academicCalendar.js"
+        "src/pages/calendar/calendar.html",
+        "src/pages/calendar/calendar.js"
       ],
       "matches": ["<all_urls>"]
     }

@@ -65,7 +65,7 @@ Halaman login MENTARI tampil dengan desain glassmorphism yang lebih modern, seda
 ## Tampilan
 
 <div align="center">
-  <img width="863" height="" alt="Mentari Mod Screenshot" src="src\assets\lp.png" />
+  <img width="863" alt="Mentari Mod Screenshot" src="docs/assets/screenshot.png" />
   <img width="863" height="452" alt="Mentari Mod Screenshot" src="https://github.com/user-attachments/assets/aecbbf0a-1be0-4b7f-abe6-0a83767992aa" />
 </div>
 

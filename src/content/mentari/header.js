@@ -198,14 +198,14 @@ if (window.location.href === "https://mentari.unpam.ac.id/login") {
           changelog.id = "mentari-developer-changelog";
           changelog.style.cssText =
             "width:100%; margin:10px 0; box-sizing:border-box;";
-          let calendarUrl = "academicCalendar.html";
+          let calendarUrl = "src/pages/calendar/calendar.html";
           try {
             if (
               typeof chrome !== "undefined" &&
               chrome.runtime &&
               typeof chrome.runtime.getURL === "function"
             ) {
-              calendarUrl = chrome.runtime.getURL("academicCalendar.html");
+              calendarUrl = chrome.runtime.getURL("src/pages/calendar/calendar.html");
             }
           } catch (_) {
             // Extension context invalidated, fallback ke path relatif
@@ -234,7 +234,7 @@ if (window.location.href === "https://mentari.unpam.ac.id/login") {
     }
 
     // ============================================================
-    // TOKEN & THEME BRIDGE untuk iframe academicCalendar.html
+    // TOKEN & THEME BRIDGE untuk iframe calendar.html
     // ============================================================
     // - iframe tidak bisa baca localStorage Mentari (origin extension)
     // - iframe juga tidak bisa query DOM parent (cross-origin)
@@ -265,7 +265,7 @@ if (window.location.href === "https://mentari.unpam.ac.id/login") {
       });
     }
 
-    // Cek tema tiap 1 detik (sama seperti token.js)
+    // Cek tema tiap 1 detik (sama seperti panel.js)
     setInterval(broadcastThemeToIframes, 1000);
 
     // Token + initial theme request dari iframe
@@ -275,7 +275,7 @@ if (window.location.href === "https://mentari.unpam.ac.id/login") {
       let token = null;
 
       try {
-        // Prioritas 1: key mentari_auth_token (dibuat oleh token.js)
+        // Prioritas 1: key mentari_auth_token (dibuat oleh panel.js)
         const saved = localStorage.getItem("mentari_auth_token");
         if (saved) {
           token = saved.replace(/^"|"$/g, "");

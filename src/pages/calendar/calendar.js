@@ -3,7 +3,7 @@
 
   // =========================================================
   // MENTARI MOD — ACADEMIC CALENDAR
-  // Design system disamakan dengan popup (token.js / presensi.js)
+  // Design system disamakan dengan popup (panel.js / attendance.js)
   // =========================================================
 
   // ==== Konfigurasi ====
@@ -29,7 +29,7 @@
   }
 
   // =========================================================
-  // TOKEN + THEME BRIDGE ke parent (content.js)
+  // TOKEN + THEME BRIDGE ke parent (header.js)
   // =========================================================
   function applyTheme(isLight) {
     document.documentElement.classList.toggle("light-theme", !!isLight);
