@@ -22,6 +22,7 @@
         "src/shared/gemini.js",
         "src/shared/apiKeyManager.js",
         "src/content/mentari/panel/api.js",
+        "src/content/mentari/panel/forumRenderer.js",
         "src/content/mentari/panel.js",
         "src/content/mentari/header.js"
       ],
