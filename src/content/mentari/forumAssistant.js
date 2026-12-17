@@ -6,11 +6,11 @@
 (function () {
   const Config = {
     GEMINI: {
-      MODEL: "gemini-2.5-flash-lite",
-      ENDPOINT: "https://generativelanguage.googleapis.com/v1beta/models",
+      MODEL: window.MentariMod.config.gemini.defaultModel,
+      ENDPOINT: window.MentariMod.config.urls.geminiModels,
     },
     STORAGE_KEYS: {
-      API_KEY: "geminiApiKey",
+      API_KEY: window.MentariMod.config.storageKeys.geminiApiKey,
     },
     PROMPTS: {
       DEFAULT: (content) => `Bacalah diskusi berikut, lalu tuliskan jawaban atau rangkuman yang natural, JANGAN GUNAKAN HURUF TEBAL JANGAN GUNAKAN HURUF TEBAL JANGAN BOLD JANGAN PAKE TANDA BINTANG PLAIN TEXT YG BERSIH. dan mudah dipahami seperti jawaban manusia. jangan gunakan tanda seperti (*/#) atau yg lainnya, hanya plain text yg bersih jangan gunakan bold huruf tebal, italic, underline. dan langsung jawab tanpa mengucapkan (berikut jawabannya) atau sejenisnya. Gunakan bahasa yang natural seperti manusia. Berikan penjelasan yang lengkap dan memadai sesuai konteks diskusi, jangan dibatasi jika membutuhkan penjelasan panjang. Jangan ucapkan "Tentu, ini rangkumannya:" atau semacamnya, langsung jawab saja. Jika terdapat soal atau pertanyaan yang berhubungan dengan bahasa pemrograman atau coding, berikan contoh singkat code nya. jika pertanyaannya bernomor maka buat jawaban bernomor juga, hanya pertanyaan saja\n${content}\n\nJawaban yang natural dan mengalir:`,
@@ -31,7 +31,7 @@
   const Utils = {
     updateModelLimit(model, isLimited) {
       try {
-        const statsKey = "gemini_model_stats";
+        const statsKey = window.MentariMod.config.storageKeys.geminiModelStats;
         const raw = localStorage.getItem(statsKey);
         const stats = raw ? JSON.parse(raw) : {};
         if (!stats[model]) stats[model] = {};
@@ -76,7 +76,7 @@
   const ApiService = {
     async callGemini(prompt) {
       const key = Utils.getApiKey();
-      let modelRaw = localStorage.getItem("gemini_model") || Config.GEMINI.MODEL;
+      let modelRaw = localStorage.getItem(window.MentariMod.config.storageKeys.geminiModel) || Config.GEMINI.MODEL;
       let model = modelRaw.replace(/"/g, '');
 
       const res = await fetch(`${Config.GEMINI.ENDPOINT}/${model}:generateContent?key=${key}`, {

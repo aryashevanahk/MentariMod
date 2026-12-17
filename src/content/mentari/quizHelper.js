@@ -10,7 +10,7 @@
 
   // ============ HELPERS ============
   function getToken() {
-    for (const key of ["access", "token", "mentari_auth_token"]) {
+    for (const key of ["access", "token", window.MentariMod.config.storageKeys.authToken]) {
       const raw = localStorage.getItem(key);
       if (!raw) continue;
       try {
@@ -93,7 +93,7 @@
     });
 
     lines.push(`Sumber: ${window.location.href}`);
-    lines.push("Mentari Mod v2.0 Sunset");
+    lines.push(window.MentariMod.config.label);
     return lines.join("\n");
   }
 
@@ -251,8 +251,8 @@
   // ─── CONFIG ──────────────────────────────────────────────────────────────────
   const Config = {
     GEMINI: {
-      MODEL: "gemini-2.5-flash-lite",
-      ENDPOINT: "https://generativelanguage.googleapis.com/v1beta/models",
+      MODEL: window.MentariMod.config.gemini.defaultModel,
+      ENDPOINT: window.MentariMod.config.urls.geminiModels,
       TEMPERATURE: 0.2,
       TOP_P: 0.85,
       TOP_K: 20,
@@ -295,7 +295,7 @@ Penting:
 
     updateModelLimit(model, isLimited) {
       try {
-        const statsKey = "gemini_model_stats";
+        const statsKey = window.MentariMod.config.storageKeys.geminiModelStats;
         const raw = localStorage.getItem(statsKey);
         const stats = raw ? JSON.parse(raw) : {};
         if (!stats[model]) stats[model] = {};
@@ -305,7 +305,7 @@ Penting:
     },
 
     getGeminiApiKey() {
-      const stored = localStorage.getItem("geminiApiKey");
+      const stored = localStorage.getItem(window.MentariMod.config.storageKeys.geminiApiKey);
       if (stored) return atob(stored);
 
       const errorEl = document.createElement("div");
@@ -450,7 +450,7 @@ Penting:
       const CHUNK_SIZE = 5;
       const results = [];
       const modelRaw =
-        localStorage.getItem("gemini_model") || Config.GEMINI.MODEL;
+        localStorage.getItem(window.MentariMod.config.storageKeys.geminiModel) || Config.GEMINI.MODEL;
       const model = modelRaw.replace(/"/g, "");
 
       for (let i = 0; i < questions.length; i += CHUNK_SIZE) {

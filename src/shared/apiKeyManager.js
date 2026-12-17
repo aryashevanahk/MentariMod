@@ -1,7 +1,7 @@
 // apiKeyManager.js
 function initializeApiKeyManager() {
   console.log("API Key Manager initializing...");
-  const storedApiKey = localStorage.getItem("geminiApiKey");
+  const storedApiKey = localStorage.getItem(window.MentariMod.config.storageKeys.geminiApiKey);
   if (!storedApiKey) {
     console.log("No API key found, showing popup...");
     setTimeout(() => { showApiKeyPopup(); }, 1000);
@@ -31,7 +31,7 @@ function initializeApiKeyManager() {
 
 async function verifyApiKeyOnServer(apiKey) {
   try {
-    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${apiKey}`);
+    const res = await fetch(`${window.MentariMod.config.urls.geminiModels}?key=${apiKey}`);
     if (res.ok) return { valid: true };
     const err = await res.json();
     return { valid: false, message: err.error?.message || "API key tidak valid atau expired." };
@@ -42,7 +42,7 @@ async function verifyApiKeyOnServer(apiKey) {
 
 function showApiKeyPopup() {
   if (document.getElementById("gemini_apiKeyPopup")) return;
-  const savedApiKey = localStorage.getItem("geminiApiKey");
+  const savedApiKey = localStorage.getItem(window.MentariMod.config.storageKeys.geminiApiKey);
   const decodedApiKey = savedApiKey ? atob(savedApiKey) : "";
 
   const overlay = document.createElement("div");
@@ -138,7 +138,7 @@ function setupApiKeyPopupEventListeners() {
       }
 
       // Valid - Simpan
-      localStorage.setItem("geminiApiKey", btoa(key));
+      localStorage.setItem(window.MentariMod.config.storageKeys.geminiApiKey, btoa(key));
       msg.style.display = "block";
       msg.style.background = "rgba(76, 175, 80, 0.1)";
       msg.style.color = "#4caf50";
@@ -171,6 +171,6 @@ function addApiKeyPopupStyles() {
 }
 
 function getGeminiApiKey() {
-  const k = localStorage.getItem("geminiApiKey");
+  const k = localStorage.getItem(window.MentariMod.config.storageKeys.geminiApiKey);
   return k ? atob(k) : null;
 }

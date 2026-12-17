@@ -80,7 +80,7 @@
   function getTokenFromStorage() {
     const ls = getStorage();
     if (!ls) return null;
-    for (const key of ["access", "token", "mentari_auth_token"]) {
+    for (const key of ["access", "token", window.MentariMod.config.storageKeys.authToken]) {
       const raw = ls.getItem(key);
       if (!raw) continue;
       try {

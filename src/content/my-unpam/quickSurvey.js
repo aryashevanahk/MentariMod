@@ -122,7 +122,7 @@ function automateFlow(mode) {
 }
 
 const SurveyConfig = {
-  APP_VERSION: "2.0 Sunset",
+  APP_VERSION: window.MentariMod.config.version,
   STYLES: `
     @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap');
     

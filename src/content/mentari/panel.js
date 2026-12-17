@@ -1,22 +1,22 @@
 (function () {
-  const APP_VERSION = "2.0 Sunset";
+  const APP_VERSION = window.MentariMod.config.version;
   console.log("Mentari Mod Token script loaded.");
 
   const Config = {
     STORAGE_KEYS: {
-      AUTH_TOKEN: "mentari_auth_token",
-      USER_INFO: "mentari_user_info",
-      COURSE_DATA: "mentari_course_data",
-      LAST_UPDATE: "mentari_last_update",
-      GEMINI_ENABLED: "gemini_enabled",
-      QUIZ_DELAY: "mentari_quiz_delay",
-      GEMINI_MODEL: "gemini_model",
-      GEMINI_QUOTA: "gemini_quota",
-      GEMINI_API_KEY: "geminiApiKey",
-      GEMINI_MODEL_STATS: "gemini_model_stats",
+      AUTH_TOKEN: window.MentariMod.config.storageKeys.authToken,
+      USER_INFO: window.MentariMod.config.storageKeys.userInfo,
+      COURSE_DATA: window.MentariMod.config.storageKeys.courseData,
+      LAST_UPDATE: window.MentariMod.config.storageKeys.lastUpdate,
+      GEMINI_ENABLED: window.MentariMod.config.storageKeys.geminiEnabled,
+      QUIZ_DELAY: window.MentariMod.config.storageKeys.quizDelay,
+      GEMINI_MODEL: window.MentariMod.config.storageKeys.geminiModel,
+      GEMINI_QUOTA: window.MentariMod.config.storageKeys.geminiQuota,
+      GEMINI_API_KEY: window.MentariMod.config.storageKeys.geminiApiKey,
+      GEMINI_MODEL_STATS: window.MentariMod.config.storageKeys.geminiModelStats,
     },
     API: {
-      BASE_URL: "https://mentari.unpam.ac.id/api",
+      BASE_URL: window.MentariMod.config.urls.mentariApi,
       GITHUB_API:
         "https://api.github.com/repos/lukman754/Mentari-Unpam/releases/latest",
     },
@@ -869,7 +869,7 @@
       return this.fetch(`${Config.API.BASE_URL}/user-course/${code}`);
     },
     getGeminiApiKey() {
-      const rawKey = localStorage.getItem("geminiApiKey");
+      const rawKey = localStorage.getItem(window.MentariMod.config.storageKeys.geminiApiKey);
       if (!rawKey) throw new Error("API Key Gemini belum diset");
       try {
         return atob(rawKey);
@@ -914,7 +914,7 @@
     },
     async askGeminiQuiz(apiKey, questions) {
       const model = (
-        localStorage.getItem("gemini_model") || "gemini-2.5-flash-lite"
+        localStorage.getItem(window.MentariMod.config.storageKeys.geminiModel) || window.MentariMod.config.gemini.defaultModel
       ).replace(/"/g, "");
       const questionText = questions
         .map((question, index) => {
@@ -942,7 +942,7 @@ Untuk ESSAY, isi answer_text dengan jawaban teks lengkap dan jangan isi answer_i
 
 ${questionText}`;
       const response = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`,
+        `${window.MentariMod.config.urls.geminiModels}/${model}:generateContent?key=${apiKey}`,
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -1026,7 +1026,7 @@ ${questionText}`;
     async fetchGeminiModels(apiKey) {
       try {
         const r = await fetch(
-          `https://generativelanguage.googleapis.com/v1beta/models?key=${apiKey}`,
+          `${window.MentariMod.config.urls.geminiModels}?key=${apiKey}`,
         );
         if (!r.ok) return null;
         return r.json();
@@ -1186,7 +1186,7 @@ ${questionText}`;
     });
 
     lines.push(`Sumber: ${location.href}`);
-    lines.push("Mentari Mod v2.0 Sunset");
+    lines.push(window.MentariMod.config.label);
 
     return lines.join("\n");
   }
@@ -2343,7 +2343,7 @@ ${questionText}`;
       const el = document.getElementById("set-tab-tab");
       if (!el || !info) return;
       const currentModel =
-        Utils.get(Config.STORAGE_KEYS.GEMINI_MODEL) || "gemini-2.5-flash-lite";
+        Utils.get(Config.STORAGE_KEYS.GEMINI_MODEL) || window.MentariMod.config.gemini.defaultModel;
 
       el.innerHTML = `
         <div class="settings-profile">
@@ -2436,7 +2436,7 @@ ${questionText}`;
       if (!listEl) return;
 
       // Get API key
-      let rawKey = localStorage.getItem("geminiApiKey");
+      let rawKey = localStorage.getItem(window.MentariMod.config.storageKeys.geminiApiKey);
       let apiKey = rawKey
         ? (() => {
             try {

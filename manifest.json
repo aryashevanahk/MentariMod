@@ -17,6 +17,7 @@
       "matches": ["https://mentari.unpam.ac.id/*"],
       "exclude_matches": ["https://mentari.unpam.ac.id/login"],
       "js": [
+        "src/shared/config.js",
         "src/shared/apiKeyManager.js",
         "src/content/mentari/panel.js",
         "src/content/mentari/header.js"
@@ -26,6 +27,7 @@
       "matches": ["https://my.unpam.ac.id/*"],
       "exclude_matches": ["https://my.unpam.ac.id/login"],
       "js": [
+        "src/shared/config.js",
         "src/content/my-unpam/attendance.js",
         "src/content/my-unpam/quickSurvey.js"
       ]
@@ -36,7 +38,10 @@
     },
     {
       "matches": ["https://mentari.unpam.ac.id/u-courses/*/exam/*"],
-      "js": ["src/content/mentari/quizHelper.js"]
+      "js": [
+        "src/shared/config.js",
+        "src/content/mentari/quizHelper.js"
+      ]
     },
     {
       "matches": ["https://mentari.unpam.ac.id/u-courses/*/kuesioner/*"],
@@ -44,7 +49,10 @@
     },
     {
       "matches": ["https://mentari.unpam.ac.id/u-courses/*/forum/*/topics/*"],
-      "js": ["src/content/mentari/forumAssistant.js"]
+      "js": [
+        "src/shared/config.js",
+        "src/content/mentari/forumAssistant.js"
+      ]
     },
     {
       "matches": [
@@ -58,6 +66,7 @@
     {
       "resources": [
         "src/content/mentari/panel.js",
+        "src/shared/config.js",
         "src/shared/apiKeyManager.js",
         "src/assets/background.png",
         "src/pages/calendar/calendar.html",
