@@ -1,0 +1,162 @@
+/* Container Utama - Cyber Metallic Glass */
+  .MuiDrawer-paperAnchorRight.MuiDrawer-paper {
+background: rgba(230,232,235, 0.9) !important;
+height: 95% !important;
+top: 4% !important; /* Menyeimbangkan tinggi 95% agar ada jarak di atas & bawah */
+backdrop-filter: blur(20px) saturate(160%) !important;
+border-left: 2px solid #d4af37 !important;
+width: 420px !important;
+box-shadow: -15px 0 40px rgba(0,0,0,0.2) !important;
+color: #1a1c1e !important;
+overflow-x: hidden !important;
+overflow-y: auto !important; /* Memastikan bisa di-scroll jika konten panjang */
+padding: 30px 10px !important; /* Tambah padding atas untuk mobile juga */
+transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1) !important;
+border-radius: 20px 0 0 20px !important;
+  }
+
+  @media (max-width: 600px) {
+.MuiDrawer-paperAnchorRight.MuiDrawer-paper {
+  width: 95% !important;
+  height: 92% !important;
+  top: 4% !important;
+  left: 2.5% !important;   /* Memberikan jarak seimbang kiri */
+  right: 2.5% !important;  /* Memberikan jarak seimbang kanan */
+  transform: none !important; /* Menghilangkan paksaan geser ke kanan oleh MUI */
+  padding: 30px 20px !important; /* Tambah padding atas untuk mobile juga */
+  background: rgba(230,232,235, 0.75) !important;
+  backdrop-filter: blur(15px) !important;
+  border-left: none !important;
+  border-top: 3px solid #d4af37 !important;
+  border-radius: 15px !important; /* Agar lebih membulat di mobile */
+  margin: 10px auto !important;
+}
+  }
+
+  /* Hilangkan garis pemisah default */
+  .MuiDivider-root { display: none !important; }
+
+  /* Typography - Cyber Style */
+  .MuiTypography-h4 {
+font-size: 28px !important;
+font-weight: 900 !important;
+color: #1a1c1e !important;
+letter-spacing: -1px !important;
+text-transform: uppercase !important;
+border-left: 5px solid #d4af37 !important;
+padding-left: 15px !important;
+margin-bottom: 8px !important;
+  }
+  .MuiTypography-subtitle1 {
+font-size: 13px !important;
+color: #4a4d51 !important;
+margin-bottom: 35px !important;
+font-weight: 500 !important;
+padding-left: 20px !important;
+opacity: 0.8 !important;
+  }
+
+  /* Input Fields - Modern Soft Metal */
+  .MuiFormControl-root {
+margin-bottom: 10px !important;
+  }
+  .MuiOutlinedInput-root {
+background: rgba(255,255,255,0.7) !important;
+border-radius: 12px !important; /* Dibuat lebih soft/melengkung */
+border: 1px solid rgba(0,0,0,0.05) !important;
+box-shadow: 0 4px 15px rgba(0,0,0,0.03) !important;
+transition: all 0.3s ease !important;
+  }
+  .MuiOutlinedInput-root fieldset { border: none !important; }
+  
+  .MuiOutlinedInput-root:hover {
+background: #fff !important;
+box-shadow: 0 6px 20px rgba(212, 175, 55, 0.1) !important;
+transform: translateY(-1px);
+  }
+  
+  .MuiOutlinedInput-root.Mui-focused {
+background: #fff !important;
+border: 1.5px solid #d4af37 !important;
+box-shadow: 0 0 25px rgba(212, 175, 55, 0.2) !important;
+  }
+
+  .MuiInputLabel-root {
+color: #4a4d51 !important;
+font-weight: 700 !important;
+text-transform: uppercase !important;
+font-size: 11px !important;
+letter-spacing: 1px !important;
+margin-left: 5px !important;
+  }
+  .MuiInputLabel-root.Mui-focused {
+color: #d4af37 !important;
+  }
+
+  /* Cloudflare Wrapper */
+  div:has(> iframe[src*="cloudflare"]) {
+background: rgba(255,255,255,0.4) !important;
+border-radius: 12px !important;
+padding: 10px !important;
+margin: 20px 0 !important;
+border: 1px dashed rgba(212, 175, 55, 0.3) !important;
+  }
+  
+  iframe {
+width: 100% !important;
+height: 100% !important;
+border: none !important;
+  }
+
+  /* Login Button - Pill Industrial */
+  .MuiButton-containedPrimary {
+background: #1a1c1e !important;
+color: #fff !important;
+border-radius: 12px !important; /* Disamakan dengan input agar harmoni */
+height: 52px !important;
+font-weight: 900 !important;
+text-transform: uppercase !important;
+letter-spacing: 2px !important;
+border: none !important;
+box-shadow: 0 10px 30px rgba(0,0,0,0.15) !important;
+transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
+  }
+  .MuiButton-containedPrimary:hover {
+background: #d4af37 !important;
+box-shadow: 0 15px 35px rgba(212, 175, 55, 0.4) !important;
+transform: scale(1.02) !important;
+  }
+
+  /* Link Styles */
+  .MuiTypography-caption a {
+color: #d4af37 !important;
+font-weight: 800 !important;
+text-decoration: none !important;
+border-bottom: 2px solid transparent !important;
+transition: all 0.2s !important;
+  }
+  .MuiTypography-caption a:hover {
+border-bottom-color: #d4af37 !important;
+  }
+  /* Material Symbols Icon Font Definition */
+  @font-face {
+font-family: 'Material Symbols Outlined';
+font-style: normal;
+src: url(https://fonts.gstatic.com/s/materialsymbolsoutlined/v161/k3kWe63dGa9rr36iUDkz1S7C8_uw.woff2) format('woff2');
+  }
+
+  .ms {
+font-family: 'Material Symbols Outlined';
+font-weight: normal;
+font-style: normal;
+font-size: 24px;
+line-height: 1;
+letter-spacing: normal;
+text-transform: none;
+display: inline-block;
+white-space: nowrap;
+word-wrap: normal;
+direction: ltr;
+-webkit-font-feature-settings: 'liga';
+-webkit-font-smoothing: antialiased;
+  }

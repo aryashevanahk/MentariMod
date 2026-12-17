@@ -27,7 +27,7 @@
         "src/content/mentari/panel.js",
         "src/content/mentari/header.js"
       ],
-      "css": ["src/styles/panel.css"]
+      "css": ["src/styles/panel.css", "src/styles/header.css"]
     },
     {
       "matches": ["https://my.unpam.ac.id/*"],
@@ -37,11 +37,12 @@
         "src/shared/utils.js",
         "src/content/my-unpam/attendance.js",
         "src/content/my-unpam/quickSurvey.js"
-      ]
+      ],
+      "css": ["src/styles/attendance.css", "src/styles/quickSurvey.css"]
     },
     {
       "matches": ["https://mentari.unpam.ac.id/login"],
-      "js": ["src/content/mentari/loginRedesign.js"]
+      "js": ["src/content/mentari/loginRedesign.js"], "css": ["src/styles/loginRedesign.css"]
     },
     {
       "matches": ["https://mentari.unpam.ac.id/u-courses/*/exam/*"],
