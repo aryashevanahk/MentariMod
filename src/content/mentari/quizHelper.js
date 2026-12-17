@@ -33,7 +33,7 @@
   }
 
   function isLightTheme() {
-    return document.querySelector(".css-1yxmbwk") !== null;
+    return window.MentariMod.utils.isLightTheme();
   }
 
   function stripHtml(html) {
@@ -291,7 +291,7 @@ Penting:
 
   // ─── UTILS ───────────────────────────────────────────────────────────────────
   const Utils = {
-    delay: (ms) => new Promise((resolve) => setTimeout(resolve, ms)),
+    delay: (ms) => window.MentariMod.utils.delay(ms),
 
     updateModelLimit(model, isLimited) { window.MentariMod.gemini.updateModelLimit(model, isLimited); },
 
@@ -386,22 +386,7 @@ Penting:
 
     updateQuota(headers) { window.MentariMod.gemini.updateQuota(headers); },
 
-    parseMinutesToMs(val) {
-      if (!val) return 0;
-      const numStr = String(val).trim();
-      const num = parseFloat(numStr);
-      if (isNaN(num) || num <= 0) return 0;
-
-      if (numStr.includes(".")) {
-        const parts = numStr.split(".");
-        const mins = parseInt(parts[0], 10) || 0;
-        const secsStr = parts[1].padEnd(2, "0").slice(0, 2);
-        const secs = parseInt(secsStr, 10) || 0;
-        return (mins * 60 + secs) * 1000;
-      } else {
-        return Math.round(num * 60 * 1000);
-      }
-    },
+    parseMinutesToMs(val) { return window.MentariMod.utils.parseMinutesToMs(val); },
   };
 
   // ─── API SERVICE ─────────────────────────────────────────────────────────────

@@ -644,24 +644,9 @@
   };
 
   const Utils = {
-    save(key, data) {
-      try {
-        localStorage.setItem(key, JSON.stringify(data));
-      } catch (e) {}
-    },
-    get(key) {
-      try {
-        const d = localStorage.getItem(key);
-        return d ? JSON.parse(d) : null;
-      } catch (e) {
-        return null;
-      }
-    },
-    remove(key) {
-      try {
-        localStorage.removeItem(key);
-      } catch (e) {}
-    },
+    save(key, data) { window.MentariMod.utils.storage.save(key, data); },
+    get(key) { return window.MentariMod.utils.storage.get(key); },
+    remove(key) { window.MentariMod.utils.storage.remove(key); },
     extractJwt(raw) {
       if (!raw) return null;
       try {
@@ -787,22 +772,7 @@
         "https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20,400,0,0";
       document.head.appendChild(link);
     },
-    parseMinutesToMs(val) {
-      if (!val) return 0;
-      const numStr = String(val).trim();
-      const num = parseFloat(numStr);
-      if (isNaN(num) || num <= 0) return 0;
-
-      if (numStr.includes(".")) {
-        const parts = numStr.split(".");
-        const mins = parseInt(parts[0], 10) || 0;
-        const secsStr = parts[1].padEnd(2, "0").slice(0, 2);
-        const secs = parseInt(secsStr, 10) || 0;
-        return (mins * 60 + secs) * 1000;
-      } else {
-        return Math.round(num * 60 * 1000);
-      }
-    },
+    parseMinutesToMs(val) { return window.MentariMod.utils.parseMinutesToMs(val); },
     async countdownDelay(ms, onTick) {
       let remaining = Math.ceil(ms / 1000);
       while (remaining > 0) {
@@ -817,7 +787,7 @@
     applyTheme() {
       const container = document.getElementById("token-runner-popup");
       if (!container) return;
-      const isLight = document.querySelector(".css-1yxmbwk") !== null;
+      const isLight = window.MentariMod.utils.isLightTheme();
       if (isLight) container.classList.add("light-theme");
       else container.classList.remove("light-theme");
     },

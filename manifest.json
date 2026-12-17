@@ -18,6 +18,7 @@
       "exclude_matches": ["https://mentari.unpam.ac.id/login"],
       "js": [
         "src/shared/config.js",
+        "src/shared/utils.js",
         "src/shared/gemini.js",
         "src/shared/apiKeyManager.js",
         "src/content/mentari/panel.js",
@@ -29,6 +30,7 @@
       "exclude_matches": ["https://my.unpam.ac.id/login"],
       "js": [
         "src/shared/config.js",
+        "src/shared/utils.js",
         "src/content/my-unpam/attendance.js",
         "src/content/my-unpam/quickSurvey.js"
       ]
@@ -41,6 +43,7 @@
       "matches": ["https://mentari.unpam.ac.id/u-courses/*/exam/*"],
       "js": [
         "src/shared/config.js",
+        "src/shared/utils.js",
         "src/shared/gemini.js",
         "src/content/mentari/quizHelper.js"
       ]
@@ -70,6 +73,7 @@
       "resources": [
         "src/content/mentari/panel.js",
         "src/shared/config.js",
+        "src/shared/utils.js",
         "src/shared/gemini.js",
         "src/shared/apiKeyManager.js",
         "src/assets/background.png",

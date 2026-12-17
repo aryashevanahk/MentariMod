@@ -290,7 +290,7 @@ function createQuickSurveyToggle() {
 }
 
 function createQuickSurveyPopup() {
-  const isLight = document.querySelector(".css-1yxmbwk") !== null;
+  const isLight = window.MentariMod.utils.isLightTheme();
   let root = document.getElementById("quick-survey-popup-root");
   if (root) root.remove();
 

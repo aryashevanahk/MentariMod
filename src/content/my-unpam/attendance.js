@@ -128,7 +128,7 @@ const UIRenderer = {
   
   showMainPopup(data) {
     const m = data.mahasiswa;
-    const isLight = document.querySelector(".css-1yxmbwk") !== null;
+    const isLight = window.MentariMod.utils.isLightTheme();
     
     let popup = document.getElementById("mentari-presensi-popup");
     if (popup) popup.remove();
@@ -218,7 +218,7 @@ const UIRenderer = {
   },
   
   showDetailPopup(c) {
-    const isLight = document.querySelector(".css-1yxmbwk") !== null;
+    const isLight = window.MentariMod.utils.isLightTheme();
     const container = document.createElement("div");
     container.id = "p-detail-subpopup";
     container.style.cssText = "position:absolute; top:0; left:0; width:100%; height:100%; background:inherit; z-index:10; display:flex; flex-direction:column; animation:slideIn 0.3s cubic-bezier(0.4, 0, 0.2, 1);";

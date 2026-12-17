@@ -132,7 +132,7 @@ if (window.location.href === "https://mentari.unpam.ac.id/login") {
 
           // Theme Detection Logic for Glow
           const applyTheme = () => {
-            const isLight = document.querySelector(".css-1yxmbwk") !== null;
+            const isLight = window.MentariMod.utils.isLightTheme();
             if (isLight) mentariButton.classList.add("light-theme");
             else mentariButton.classList.remove("light-theme");
           };
@@ -244,7 +244,7 @@ if (window.location.href === "https://mentari.unpam.ac.id/login") {
 
     function currentIsLight() {
       try {
-        return document.querySelector(".css-1yxmbwk") !== null;
+        return window.MentariMod.utils.isLightTheme();
       } catch (_) {
         return false;
       }
