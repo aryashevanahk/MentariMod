@@ -165,9 +165,26 @@
           e.stopPropagation();
           window.dispatchEvent(new CustomEvent("mentari-update-api-key"));
         };
-        document.getElementById("set-update-btn").onclick = (e) => {
+        document.getElementById("set-update-btn").onclick = async (e) => {
           e.stopPropagation();
-          utils.toast("Adminnya dah lulus, ga bakal update lagi!");
+          const btn = e.currentTarget;
+          btn.disabled = true;
+          btn.textContent = "Mengecek...";
+          const release = await apiService.checkUpdate();
+          btn.disabled = false;
+          btn.textContent = "Cek Update";
+          if (!release?.tag_name) {
+            utils.toast("Gagal mengecek update. Coba lagi nanti.");
+            return;
+          }
+          const latest = release.tag_name.replace(/^v/, "");
+          const newer = latest.localeCompare(appVersion, undefined, { numeric: true }) > 0;
+          if (newer) {
+            utils.toast(`Update tersedia: v${latest}. Membuka halaman rilis...`);
+            window.open(release.html_url, "_blank");
+          } else {
+            utils.toast(`Sudah versi terbaru (v${appVersion}).`);
+          }
         };
 
         // Load model list from Gemini API
