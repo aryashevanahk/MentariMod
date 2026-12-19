@@ -26,7 +26,7 @@
     getApiKey() {
       const key = window.MentariMod.gemini.getApiKey();
       if (key) return key;
-      alert("API Key Gemini tidak ditemukan! Selesaikan di menu Setting.");
+      alert("API key Gemini belum diisi. Isi dulu di menu Pengaturan, lalu coba lagi.");
       throw new Error("API Key missing");
     },
     extractContent(root) {
@@ -160,7 +160,7 @@
           try {
             const result = await ApiService.callGemini(Config.PROMPTS.REVISE(m, jawaban));
             this.showJawabanBox(result, replyBtn, root, content);
-          } catch(e) { alert(e.message); }
+          } catch(e) { alert(window.MentariMod.utils.friendlyError(e)); }
           btn.disabled = false;
           btn.innerText = l;
         };
@@ -179,7 +179,7 @@
         const content = Utils.extractContent(root);
         const saran = await ApiService.callGemini(Config.PROMPTS.QUESTIONS(content));
         UIRenderer.showSaranQuestions(saran, root, replyBtn);
-      } catch (e) { alert(e.message); }
+      } catch (e) { alert(window.MentariMod.utils.friendlyError(e)); }
       btn.disabled = false;
       btn.innerHTML = originalHtml;
     },
@@ -192,7 +192,7 @@
         const content = Utils.extractContent(root);
         const jawaban = await ApiService.callGemini(Config.PROMPTS.DEFAULT(content));
         UIRenderer.showJawabanBox(jawaban, replyBtn, root, content);
-      } catch (e) { alert(e.message); }
+      } catch (e) { alert(window.MentariMod.utils.friendlyError(e)); }
       btn.disabled = false;
       btn.innerHTML = originalHtml;
     },

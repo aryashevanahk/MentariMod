@@ -184,7 +184,7 @@ const UIRenderer = {
         await fetchAllPresensiData();
       } catch (e) {
         console.error(e);
-        alert("Gagal memuat data presensi.");
+        alert(window.MentariMod.utils.friendlyError(e, "Gagal memuat data presensi."));
       } finally {
         this.hideLoading();
         b.disabled = false;

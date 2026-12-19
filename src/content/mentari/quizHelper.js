@@ -734,6 +734,6 @@
   try {
     await App.init();
   } catch (error) {
-    Utils.showError(error.message);
+    Utils.showError(window.MentariMod.utils.friendlyError(error));
   }
 })();

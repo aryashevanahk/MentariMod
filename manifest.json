@@ -64,6 +64,7 @@
       "matches": ["https://mentari.unpam.ac.id/u-courses/*/forum/*/topics/*"],
       "js": [
         "src/shared/config.js",
+        "src/shared/utils.js",
         "src/shared/gemini.js",
         "src/content/mentari/forumAssistant.js"
       ]

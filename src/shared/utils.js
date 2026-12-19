@@ -12,6 +12,22 @@
       }
     },
 
+    // Ubah error teknis menjadi pesan yang bisa ditindaklanjuti pengguna.
+    friendlyError(error, context) {
+      const status = error && error.status;
+      const msg = String((error && error.message) || error || "");
+      if (status === 401 || status === 403 || /token|unauthor|forbidden/i.test(msg))
+        return "Sesi login sepertinya sudah habis. Muat ulang halaman dan login kembali, lalu coba lagi.";
+      if (status === 429 || /rate limit|quota|resource_exhausted/i.test(msg))
+        return "Kuota AI sedang habis atau terlalu cepat dipakai. Tunggu sebentar, ganti model, atau ganti API key di Pengaturan.";
+      if (status === 400 || /api key|api_key|invalid/i.test(msg))
+        return "API key Gemini sepertinya tidak valid. Periksa kembali API key di Pengaturan.";
+      if (/failed to fetch|network|load failed/i.test(msg))
+        return "Koneksi ke server gagal. Periksa internet kamu, lalu coba lagi.";
+      if (status >= 500)
+        return "Server sedang bermasalah. Tunggu beberapa saat, lalu coba lagi.";
+      return context ? context + " Coba lagi; bila tetap gagal, muat ulang halaman." : "Terjadi kesalahan. Coba lagi; bila tetap gagal, muat ulang halaman.";
+    },
     delay(ms) {
       return new Promise((resolve) => setTimeout(resolve, ms));
     },

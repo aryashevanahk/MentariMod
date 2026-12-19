@@ -79,7 +79,7 @@
       );
       if (!res.ok) {
         if (res.status === 429) this.updateModelLimit(model, true);
-        const error = new Error(`Gemini API ${res.status}`);
+        const error = new Error(window.MentariMod.utils ? window.MentariMod.utils.friendlyError({ status: res.status }) : `Gemini API ${res.status}`);
         error.status = res.status;
         throw error;
       }
