@@ -12,6 +12,7 @@
     }),
     gemini: Object.freeze({
       defaultModel: "gemini-2.5-flash-lite",
+      fallbackModels: Object.freeze(["gemini-2.5-flash", "gemini-2.0-flash-lite", "gemini-2.0-flash"]),
     }),
     storageKeys: Object.freeze({
       authToken: "mentari_auth_token",

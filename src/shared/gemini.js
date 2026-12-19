@@ -66,29 +66,37 @@
       model = this.getModel(),
       dispatchQuotaEvent = false,
     }) {
-      const res = await fetch(
-        `${config.urls.geminiModels}/${model}:generateContent?key=${apiKey}`,
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            contents: [{ parts: [{ text: prompt }] }],
-            generationConfig,
-          }),
-        },
+      const models = [model, ...(config.gemini.fallbackModels || [])].filter(
+        (m, i, arr) => m && arr.indexOf(m) === i,
       );
-      if (!res.ok) {
-        if (res.status === 429) this.updateModelLimit(model, true);
+      let lastError = null;
+      for (const currentModel of models) {
+        const res = await fetch(
+          `${config.urls.geminiModels}/${currentModel}:generateContent?key=${apiKey}`,
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              contents: [{ parts: [{ text: prompt }] }],
+              generationConfig,
+            }),
+          },
+        );
+        if (res.ok) {
+          this.updateQuota(res.headers, { dispatchEvent: dispatchQuotaEvent });
+          this.updateModelLimit(currentModel, false);
+          const data = await res.json();
+          return data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+        }
+        if (res.status === 429) this.updateModelLimit(currentModel, true);
         const error = new Error(window.MentariMod.utils ? window.MentariMod.utils.friendlyError({ status: res.status }) : `Gemini API ${res.status}`);
         error.status = res.status;
-        throw error;
+        lastError = error;
+        // Hanya lanjut ke model cadangan untuk error yang mungkin beda per model.
+        if (![404, 429, 503].includes(res.status)) throw error;
       }
-      this.updateQuota(res.headers, { dispatchEvent: dispatchQuotaEvent });
-      this.updateModelLimit(model, false);
-      const data = await res.json();
-      return data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+      throw lastError;
     },
-
     async listModels(apiKey) {
       try {
         const res = await fetch(`${config.urls.geminiModels}?key=${apiKey}`);
