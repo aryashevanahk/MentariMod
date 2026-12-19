@@ -45,7 +45,7 @@
       "js": ["src/content/mentari/loginRedesign.js"], "css": ["src/styles/loginRedesign.css"]
     },
     {
-      "matches": ["https://mentari.unpam.ac.id/u-courses/*/exam/*"],
+      "matches": ["https://mentari.unpam.ac.id/u-courses/*/exam/*", "https://mentari.unpam.ac.id/u-courses/*/quiz/*"],
       "js": [
         "src/shared/config.js",
         "src/shared/utils.js",

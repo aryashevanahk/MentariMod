@@ -2,8 +2,8 @@
 // Refactored: modular structure (Config, Utils, ApiService, UIRenderer, QuizEngine, App)
 
 (function initQuizCopyButton() {
-  // Hanya di halaman exam
-  if (!/\/exam\//.test(window.location.pathname)) return;
+  // Hanya di halaman exam dan quiz (termasuk pretest)
+  if (!/\/(exam|quiz)\//.test(window.location.pathname)) return;
 
   // Guard duplikat
   if (document.getElementById("mentari-quiz-copy-float")) return;
@@ -382,8 +382,8 @@
   const QuizEngine = window.MentariMod.quizEngine.create({
     config: Config,
     utils: Utils,
-    getToken,
-    getQuizId,
+    getToken: () => Utils.getToken(),
+    getQuizId: () => Utils.getQuizId(),
   });
 
   // ─── APP ─────────────────────────────────────────────────────────────────────
