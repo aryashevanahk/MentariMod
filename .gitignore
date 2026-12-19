@@ -2,6 +2,7 @@
 .gemini/
 .vscode/
 .idea/
+tools/
 .DS_Store
 Thumbs.db
 *.log
