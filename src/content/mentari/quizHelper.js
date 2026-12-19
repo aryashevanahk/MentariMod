@@ -2,8 +2,8 @@
 // Refactored: modular structure (Config, Utils, ApiService, UIRenderer, QuizEngine, App)
 
 (function initQuizCopyButton() {
-  // Hanya di halaman exam dan quiz (termasuk pretest)
-  if (!/\/(exam|quiz)\//.test(window.location.pathname)) return;
+  // Hanya di halaman exam (pengerjaan), bukan halaman detail quiz
+  if (!/\/exam\//.test(window.location.pathname)) return;
 
   // Guard duplikat
   if (document.getElementById("mentari-quiz-copy-float")) return;
