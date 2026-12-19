@@ -485,6 +485,16 @@
         this.render();
         this.restoreForumUiState(forumUiState);
       } catch (e) {
+        const forumEl = document.getElementById("forum-tab-tab");
+        if (forumEl) {
+          forumEl.innerHTML = `
+            <div class="empty-state">
+              <div class="empty-title">Gagal Memuat Data</div>
+              <div class="empty-desc">${window.MentariMod.utils.friendlyError(e, "Data mata kuliah gagal dimuat.")}</div>
+              <button id="forum-retry-btn" style="margin-top:12px;padding:8px 18px;border:none;border-radius:8px;background:#f0872d;color:#fff;cursor:pointer;font-size:12px;">Coba Lagi</button>
+            </div>`;
+          document.getElementById("forum-retry-btn").onclick = () => this.refreshData(true);
+        }
       } finally {
         State.isFetching = false;
         UIRenderer.setLoading(false);

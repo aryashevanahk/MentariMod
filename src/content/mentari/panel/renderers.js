@@ -215,7 +215,8 @@
         // Fetch from API
         const data = await apiService.fetchGeminiModels(apiKey);
         if (!data || !data.models) {
-          listEl.innerHTML = `<div style="text-align:center; padding:16px; color:#f87171; font-size:11px;">Gagal memuat model. Cek API Key.</div>`;
+          listEl.innerHTML = `<div style="text-align:center; padding:16px; color:#f87171; font-size:11px;">Gagal memuat model. Cek API Key.<br><button id="model-retry-btn" style="margin-top:10px;padding:6px 14px;border:none;border-radius:8px;background:#f0872d;color:#fff;cursor:pointer;font-size:11px;">Coba Lagi</button></div>`;
+          document.getElementById("model-retry-btn").onclick = () => this._loadModelList(currentModel);
           if (statusEl) statusEl.textContent = "Error";
           return;
         }
