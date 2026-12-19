@@ -2,10 +2,16 @@
   window.MentariMod = window.MentariMod || {};
 
   window.MentariMod.utils = {
-    // Tema terang MENTARI/my.unpam ditandai class hasil generate MUI ini.
-    // Satu tempat untuk memperbaikinya bila class-nya berubah.
+    // Tema terang/gelap dideteksi dari kecerahan warna latar halaman,
+    // supaya tidak bergantung class hasil generate MUI yang bisa berubah.
     isLightTheme() {
       try {
+        const bg = getComputedStyle(document.body).backgroundColor;
+        const m = bg.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)/);
+        if (m && (m[4] === undefined || parseFloat(m[4]) > 0)) {
+          const luminance = (0.299 * m[1] + 0.587 * m[2] + 0.114 * m[3]) / 255;
+          return luminance > 0.5;
+        }
         return document.querySelector(".css-1yxmbwk") !== null;
       } catch (error) {
         return false;
