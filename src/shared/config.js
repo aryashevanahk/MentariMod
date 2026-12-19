@@ -1,8 +1,8 @@
 (function () {
   window.MentariMod = window.MentariMod || {};
   window.MentariMod.config = Object.freeze({
-    version: "1.1.0",
-    label: "Mentari Mod v1.1.0",
+    version: "1.1.1",
+    label: "Mentari Mod v1.1.1",
     urls: Object.freeze({
       mentari: "https://mentari.unpam.ac.id",
       mentariApi: "https://mentari.unpam.ac.id/api",
