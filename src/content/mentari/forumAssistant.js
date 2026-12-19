@@ -101,7 +101,7 @@
         saranDiv = document.createElement("div");
         saranDiv.className = "saran-pertanyaan-gemini";
         saranDiv.style = "margin:10px 0 0 0;padding:10px;;border-radius:18px;border:1px solid rgba(184, 184, 184, 0.3);font-size:13px;display:flex;flex-direction:column;gap:8px;";
-        replyBtn.parentElement.parentElement.appendChild(saranDiv);
+        (replyBtn.parentElement?.parentElement || replyBtn.parentElement || document.body).appendChild(saranDiv);
       }
       const questions = saranText.split(/\n+/).filter(Boolean).slice(0, 5);
       saranDiv.innerHTML = `<b>Saran Pertanyaan:</b>`;
@@ -117,8 +117,8 @@
         copyBtn.innerHTML = `<span class="MuiButton-startIcon"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="MuiButton-label">Copy</span>`;
         copyBtn.onclick = () => {
           navigator.clipboard.writeText(q.trim());
-          copyBtn.querySelector(".MuiButton-label").innerText = "Copied!";
-          setTimeout(() => copyBtn.querySelector(".MuiButton-label").innerText = "Copy", 1200);
+          (copyBtn.querySelector(".MuiButton-label") || copyBtn).innerText = "Copied!";
+          setTimeout(() => (copyBtn.querySelector(".MuiButton-label") || copyBtn).innerText = "Copy", 1200);
         };
         textBox.appendChild(copyBtn);
         qWrap.appendChild(textBox);
@@ -132,7 +132,7 @@
         resultDiv = document.createElement("div");
         resultDiv.className = "jawaban-gemini";
         resultDiv.style = "margin:10px 0 0 0;padding:10px;border-radius:18px;border:1px solid rgba(184, 184, 184, 0.3);font-size:13px;display:flex;flex-direction:column;gap:8px;text-align:justify;text-justify:inter-word;";
-        replyBtn.parentElement.parentElement.appendChild(resultDiv);
+        (replyBtn.parentElement?.parentElement || replyBtn.parentElement || document.body).appendChild(resultDiv);
       }
       resultDiv.innerHTML = `<b>Jawaban:</b><div style='margin-bottom:6px;white-space:pre-line;'>${jawaban}</div>`;
       
@@ -144,8 +144,8 @@
       copyBtn.innerHTML = `<span class="MuiButton-startIcon"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="MuiButton-label">Copy</span>`;
       copyBtn.onclick = () => {
         navigator.clipboard.writeText(jawaban);
-        copyBtn.querySelector(".MuiButton-label").innerText = "Copied!";
-        setTimeout(() => copyBtn.querySelector(".MuiButton-label").innerText = "Copy", 1200);
+        (copyBtn.querySelector(".MuiButton-label") || copyBtn).innerText = "Copied!";
+        setTimeout(() => (copyBtn.querySelector(".MuiButton-label") || copyBtn).innerText = "Copy", 1200);
       };
       btnRow.appendChild(copyBtn);
 
