@@ -4,7 +4,7 @@
   // Renderer tab Forum panel MENTARI. Dependensi panel disuntikkan
   // dari panel.js; getApp dipakai karena App didefinisikan belakangan.
   window.MentariMod.panelForumRenderer = {
-    create({ config, state, utils, apiService, getApp }) {
+    create({ config, state, utils, apiService, getApp, formatQuestionsForCopy }) {
       return {
       render(data) {
         const el = document.getElementById("forum-tab-tab");

@@ -340,6 +340,7 @@
     utils: Utils,
     apiService: ApiService,
     getApp: () => App,
+    formatQuestionsForCopy,
   });
 
   const Renderers = window.MentariMod.panelRenderers.create({

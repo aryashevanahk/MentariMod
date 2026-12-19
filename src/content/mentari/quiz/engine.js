@@ -4,7 +4,7 @@
   // Mesin pengerjaan quiz: memilih jawaban, navigasi soal,
   // dan menyelesaikan quiz. Dependensi disuntikkan dari quizHelper.js.
   window.MentariMod.quizEngine = {
-    create({ config, utils, getToken, getQuizId }) {
+    create({ config, utils, getApp }) {
       return {
       selectRadioAnswer(questionIndex, answerLetter) {
         const answerIndex = answerLetter.charCodeAt(0) - 97;
@@ -74,7 +74,7 @@
 
       async triggerEndQuiz() {
         if (this.isEndingQuiz) return;
-        if (App._running === false) return;                    // ← baru
+        if (getApp()._running === false) return;                    // ← baru
         this.isEndingQuiz = true;
 
         const quizId = utils.getQuizId();
@@ -166,7 +166,7 @@
           noNextCount = 0;
 
         const processNext = () => {
-          if (App._running === false) {                        // ← baru
+          if (getApp()._running === false) {                        // ← baru
             console.log("[Quiz Helper] Sequentially answer stopped by user");
             return;
           }
@@ -179,7 +179,7 @@
           if (selected) {
             if (document.getElementById("auto-next")?.checked) {
               setTimeout(() => {
-                if (!App._running) return;                     // ← baru
+                if (!getApp()._running) return;                     // ← baru
                 if (this.clickNextButton()) {
                   noNextCount = 0;
                   i++;

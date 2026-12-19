@@ -382,8 +382,7 @@
   const QuizEngine = window.MentariMod.quizEngine.create({
     config: Config,
     utils: Utils,
-    getToken: () => Utils.getToken(),
-    getQuizId: () => Utils.getQuizId(),
+$1getApp: () => App,
   });
 
   // ─── APP ─────────────────────────────────────────────────────────────────────

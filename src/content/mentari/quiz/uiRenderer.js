@@ -95,7 +95,7 @@
               stopBtn.addEventListener("click", (e) => {
                 e.stopPropagation();
                 getApp().stopAI();
-                UIRenderer.showStandby(getApp().popup.content, () => getApp().startAI());
+                this.showStandby(getApp().popup.content, () => getApp().startAI());
               });
             }
           },
